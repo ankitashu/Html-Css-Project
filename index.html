@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Company - Home Services</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="./websiteImage/uc.jpeg" type="image/x-icon">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background-color: #fff;
+        color: #333;
+        /* border: 1px solid black; */
+        /* width: 98%; */
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        border-bottom: 1px solid #eee;
+        width: 100%;
+        margin-top: 0px;
+        /* border: 1px solid red; */
+      }
+
+      /* .logo {
+        font-weight: bold;
+        font-size: 20px;
+      } */
+
+      .logo span {
+        font-weight: normal;
+        margin-left: 5px;
+      }
+
+      .location {
+        font-size: 14px;
+      }
+
+      .search input {
+        padding: 8px 15px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        width: 150px;
+      }
+
+      .icons span {
+        margin-left: 15px;
+        font-size: 18px;
+      }
+
+      .icons #menu-icon
+      {
+        display: none;
+        border: 1px solid black;
+      }
+      .hero {
+        padding: 40px 30px 20px;
+        display : flex;
+        flex-wrap: wrap;
+        /* border: 1px solid black; */
+        justify-content: space-around;
+        
+      }
+
+      .hero .child
+      {
+        width: 45%;
+        /* border: 1px solid red; */
+      }
+
+      .hero #left
+      {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+      }
+      
+
+      .hero .child h1 {
+        font-size: 28px;
+        width: 100%;
+        /* border: 1px solid red; */
+        text-align: center;
+      }
+
+      .options {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: space-around;
+      }
+
+      .option {
+        display: flex;
+        flex-wrap: wrap;
+        background: #f7f7f7;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: 0.3s;
+        justify-content: center;
+      }
+
+      .option p
+      {
+        width: 100%;
+        text-align: center;
+      }
+
+      .option:hover {
+        background: #e0f7ff;
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 30px;
+      }
+
+      .service-img img {
+        width: 100%;
+        border-radius: 10px;
+      }
+      .most-booked {
+        padding: 40px 30px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .most-booked h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .booked-cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+
+      .card {
+        background-color: #f9f9f9;
+        border-radius: 12px;
+        padding: 15px;
+        /* min-width: 200px; */
+        width: 200px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+
+      .card h4 {
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+
+      .card p {
+        font-size: 14px;
+        color: #555;
+        margin: 2px 0;
+      }
+      .salon-women {
+        padding: 40px 30px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .salon-women h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .salon-cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .salon-card {
+        background-color: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 10px;
+        width: 160px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: transform 0.2s ease;
+      }
+
+      .salon-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .salon-card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+
+      .salon-card p {
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .cleaning-section {
+        padding: 40px 30px;
+         display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        
+      }
+
+      .cleaning-section h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .cleaning-cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .cleaning-card {
+        background-color: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 10px;
+        width: 200px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: transform 0.2s ease;
+      }
+
+     .cleaning-card:hover {
+        transform: translateY(-15px);
+      } 
+
+      .cleaning-card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+
+      .cleaning-card p {
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .appliance-repair {
+        padding: 40px 30px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        width: 100%;
+      }
+
+      .section-header h2 {
+        font-size: 24px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .section-header a {
+        color: #5c3dff;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .appliance-cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        overflow-x: auto;
+      }
+
+      .appliance-card {
+        background-color: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 10px;
+        width: 180px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+      }
+
+      .appliance-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .appliance-card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+
+      .appliance-card p {
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .promo-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 40px 30px;
+        background-color: #f7f7f7;
+        border-radius: 12px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .promo-left {
+        width: 50%;
+      }
+
+      .discount-tag {
+        background-color: #2ea964;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 14px;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+
+      .promo-left h3 {
+        font-size: 18px;
+        letter-spacing: 2px;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .promo-left h1 {
+        font-size: 32px;
+        font-weight: bold;
+        margin: 10px 0;
+      }
+
+      .promo-left p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+      .buy-btn {
+        background-color: #fff;
+        border: 2px solid #000;
+        padding: 10px 20px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .buy-btn:hover {
+        background-color: #000;
+        color: #fff;
+      }
+
+      .promo-right img {
+        width: 300px;
+        border-radius: 12px;
+      }
+      .site-footer {
+        background-color: #f5f5f5;
+        padding: 40px 30px;
+        font-family: Arial, sans-serif;
+        color: #333;
+      }
+
+      .footer-top {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-logo img {
+        height: 40px;
+      }
+
+      .footer-columns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        justify-content: space-between;
+      }
+
+      .footer-col h4 {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-col li {
+        margin-bottom: 6px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .footer-col li:hover {
+        text-decoration: underline;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 10px;
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      .store-icons img {
+        width: 120px;
+        margin: 5px 0;
+      }
+
+      hr {
+        margin: 30px 0;
+        border: none;
+        border-top: 1px solid #ccc;
+      }
+
+      .footer-bottom p {
+        font-size: 12px;
+        color: #777;
+        margin: 5px 0;
+      }
+
+
+
+     @media (max-width: 768px) {
+  .hero {
+    flex-direction: column; /* stack vertically */
+    width: 100%; 
+  }
+
+  .hero .child {
+    width: 100%; /* make each child take full width */
+    /* border: 1px solid red; */
+  }
+
+  .most-booked .booked-cards
+  {
+    justify-content: space-evenly;
+    /* border: 1px solid black; */
+    /* background-color: limegreen; */
+  }
+
+  .appliance-cards
+  {
+    justify-content: space-evenly;
+  }
+
+  .promo-banner .promo-left
+  {
+    width: 100%;
+  }
+
+  .promo-banner .promo-left img
+  {
+    width: 100%;
+    /* border: 1px solid black; */
+  }
+}
+
+ @media (max-width: 425px)
+ {
+
+  header
+  {
+    align-items: center;
+    /* padding: 0px; */
+  }
+  header div
+  {
+    width: 25%;
+
+  }
+
+  header .location
+  {
+    display: none;
+  }
+
+  .icons span
+  {
+    display: none;
+  }
+
+   .icons #menu-icon
+   {
+    display: block;
+    margin-left: 50px;
+   }
+
+  .hero #left .options 
+   {
+    width: 100%;
+    /* border: 1px solid black; */
+    margin-block: 20px;
+   }
+  .hero #left .options .option
+   {
+    width: 45%;
+    /* border: 1px solid red; */
+   }
+
+   .booked-cards
+   {
+    width: 100%;
+    /* border: 1px solid black; */
+    justify-content: space-around;
+   }
+
+   .booked-cards .card
+   {
+    width: 45%;
+    /* border: 1px solid red; */
+   }
+
+   .cleaning-cards .cleaning-card
+   {
+    width: 45%;
+   }
+
+   .appliance-cards .appliance-card
+   {
+    width: 45%;
+   }
+
+ }
+
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <header>
+      
+        
+<div>
+    <img src="https://res.cloudinary.com/urbanclap/image/upload/t_high_res_category/w_108,dpr_1,fl_progressive:steep,q_auto:low,f_auto,c_limit/images/supply/partner-training/1628575858610-5b0ae4.png" alt="logo Image">
+</div>
+      
+
+      <div class="location">📍 2QGR+GF Nashik</div>
+      <div class="search">
+        <input type="text" placeholder="Search for ‘Facial’" />
+      </div>
+      <div class="icons">
+        <div  id="menu-icon"><i class="fa-solid fa-bars"></i></div>
+        <span>📋</span>
+        <span>🛒</span>
+        <span>👤</span>
+      </div>
+    </header>
+
+    <section class="hero">
+       <div class="child" id="left"> 
+          <h1>Home services at your doorstep</h1>
+      <div class="options">
+      <div class="option"><img src="./websiteImage/1678864013225-bfc1de.webp" alt="salon img"> <p>Salon Prime</p></div>
+        <div class="option"><img src="./websiteImage/ac.webp" alt="ac"> <p>AC & Appliance Repair</p></div>
+        <div class="option"><img src="./websiteImage/cleaning.webp" alt="cleaning"><p>Cleaning</p></div>
+        <div class="option"><img src="./websiteImage/purifier.webp" alt="purifier"> <p>Water Purifier</p></div>
+      </div>
+      </div>
+        
+    <div class="child" id="right">
+        <img src="./websiteImage/1696852847761-574450.webp" width="100%" alt="pp">
+    </div>
+      
+      </section>
+
+    <!-- <section class="services">
+        <div class="service-img">
+        <img src="https://via.placeholder.com/300x300" alt="Salon Service" />
+      </div>
+      <div class="service-img">
+        <img src="https://via.placeholder.com/300x300" alt="Massage Service" />
+      </div>
+      <div class="service-img">
+        <img src="https://via.placeholder.com/300x300" alt="Kitchen Cleaning" />
+      </div>
+      <div class="service-img">
+        <img src="https://via.placeholder.com/300x300" alt="AC Cleaning" />
+      </div>
+        </div>
+      
+    </section>   -->
+    <section class="most-booked">
+      <h2>Most booked services</h2>
+      <div class="booked-cards">
+        <div class="card">
+          <img
+            src="./websiteImage/1753178304081-d01455.jpeg"
+            alt="Facial Service"
+          />
+          <h4>Elysian Pinacolada hydration cleanup</h4>
+          <p>⭐ 4.85 (63K)</p>
+          <p>₹749</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="./websiteImage/microwave.jpeg"
+            alt="Microwave check-up"
+          />
+          <h4>Microwave check-up</h4>
+          <p>⭐ 4.84 (130K)</p>
+          <p>₹299</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="./websiteImage/chimney.jpeg"
+            alt="Chimney cleaning"
+          />
+          <h4>Chimney cleaning</h4>
+          <p>⭐ 4.83 (138K)</p>
+          <p>₹599</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="./websiteImage/toiletsheet.jpeg"
+            alt="Bathroom cleaning"
+          />
+          <h4>Classic bathroom cleaning</h4>
+          <p>⭐ 4.82 (1.5M)</p>
+          <p>₹429</p>
+        </div>
+
+        <div class="card">
+          <img
+            src="./websiteImage/water filter.jpeg"
+            alt="Water purifier check-up"
+          />
+          <h4>Water purifier filter check-up</h4>
+          <p>⭐ 4.81 (142K)</p>
+          <p>₹299</p>
+        </div>
+      </div>
+    </section>
+    <section class="salon-women">
+      <h2>Salon for Women</h2>
+      <div class="salon-cards">
+        <div class="salon-card">
+          <img
+            src="./websiteImage/cleanup.jpeg"
+            alt="Cleanup"
+          />
+          <p>Cleanup</p>
+        </div>
+
+        <div class="salon-card">
+          <img
+            src="./websiteImage/wax.jpeg"
+            alt="Waxing"
+          />
+          <p>Waxing</p>
+        </div>
+
+        <div class="salon-card">
+          <img
+            src="./websiteImage/wax.jpeg"
+            alt="Manicure"
+          />
+          <p>Manicure</p>
+        </div>
+
+        <div class="salon-card">
+          <img
+            src="./websiteImage/hair.jpeg"
+            alt="Hair care"
+          />
+          <p>Hair care</p>
+        </div>
+      </div>
+    </section>
+    <section class="cleaning-section">
+      <h2>Cleaning & pest control</h2>
+      <div class="cleaning-cards">
+        <div class="cleaning-card">
+          <img
+            src="./websiteImage/sofa.jpeg"
+            alt="Sofa Cleaning"
+          />
+          <p>Sofa & Carpet Cleaning</p>
+        </div>
+
+        <div class="cleaning-card">
+          <img
+            src="./websiteImage/basin.jpeg"
+            alt="Bathroom Cleaning"
+          />
+          <p>Bathroom & kitchen cleaning</p>
+        </div>
+      </div>
+    </section>
+    <section class="appliance-repair">
+      <div class="section-header">
+        <h2>Appliance repair & service</h2>
+        
+      </div>
+
+      <div class="appliance-cards">
+        <div class="appliance-card">
+          <img
+            src="./websiteImage/acc.jpeg"
+            alt="AC Repair"
+          />
+          <p>AC Service and Repair</p>
+        </div>
+
+        <div class="appliance-card">
+          <img
+            src="./websiteImage/washingmachine.jpeg"
+            alt="Washing Machine Repair"
+          />
+          <p>Washing Machine Repair</p>
+        </div>
+
+        <div class="appliance-card">
+          <img
+            src="./websiteImage/refigrator.jpeg"
+            alt="Refrigerator Repair"
+          />
+          <p>Refrigerator Repair</p>
+        </div>
+
+        <div class="appliance-card">
+          <img
+            src="./websiteImage/microwave.jpeg"
+            alt="Microwave Repair"
+          />
+          <p>Microwave Repair</p>
+        </div>
+
+        <div class="appliance-card">
+          <img
+            src="./websiteImage/purifier.webp"
+            alt="Water Purifier Repair"
+          />
+          <p>Water Purifier Repair</p>
+        </div>
+      </div>
+    </section>
+    <section class="promo-banner">
+      
+      <div class="promo-left">
+        <img
+          src="./websiteImage/ppp.webp"
+          alt="banner image"
+        />
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <img
+            src="./websiteImage/logo2.webp"
+            alt="Urban Company Logo"
+          />
+         
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li>About us</li>
+              <li>Investor Relations</li>
+              <li>Terms & conditions</li>
+              <li>Privacy policy</li>
+              <li>Anti-discrimination policy</li>
+              <li>ESG Impact</li>
+              <li>Careers</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>For customers</h4>
+            <ul>
+              <li>UC reviews</li>
+              <li>Categories near you</li>
+              <li>Contact us</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>For professionals</h4>
+            <ul>
+              <li>Register as a professional</li>
+            </ul>
+          </div>
+
+          <div class="footer-col social">
+            <h4>Social links</h4>
+            <div class="social-icons">
+              <span>🐦</span>
+              <span>📘</span>
+              <span>📷</span>
+              <span>💼</span>
+            </div>
+            
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="footer-bottom">
+        <p>* As on December 31, 2024</p>
+        <p>
+          © Copyright 2025 Urban Company Ltd. All rights reserved. | CIN:
+          U74140DL2014PTC274413
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
